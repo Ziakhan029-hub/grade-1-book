@@ -110,8 +110,8 @@ body{background:linear-gradient(160deg,#FFFFFF 0%,#F2F2F2 100%);font-family:'Taj
 
 .hc-target{font-family:var(--font-d);font-size:clamp(18px,5vw,23px);font-weight:800;color:var(--ink);display:flex;gap:10px;align-items:center;justify-content:center}
 .hc-target .n{min-width:64px;height:58px;padding:0 8px;border-radius:13px;background:#EEF2FF;border:4px solid var(--acc);color:var(--acc-dark);font-size:34px;display:inline-flex;align-items:center;justify-content:center}
-.hc-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:min(96%,440px);direction:ltr}
-.hc-cell{aspect-ratio:1;border-radius:6px;background:#fff;border:2px solid #c7d2fe;font-family:var(--font-d);font-size:clamp(11px,3vw,15px);font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hc-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:min(98%,500px);direction:ltr}
+.hc-cell{aspect-ratio:1;min-height:40px;border-radius:6px;background:#fff;border:2px solid #c7d2fe;font-family:var(--font-d);font-size:clamp(13px,3.6vw,18px);font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hc-cell:active{transform:scale(.92)}
 .hc-cell.wrong{animation:ml-shake .38s linear;border-color:var(--bad)}
 .hc-cell.pick{background:var(--green);color:#fff;border-color:var(--green-dark);transform:scale(1.05)}
@@ -388,7 +388,7 @@ renderStep();
  function go(){try{if(window.parent&&window.parent!==window){window.parent.postMessage({action:'exitToLessons'},'*');return;}}catch(e){}location.href=LP;}
  function make(){var host=document.querySelector('.tb-bot')||document.querySelector('.ml-widget .top-bar')||document.querySelector('.top-bar');if(!host)return false;if(host.querySelector('.tb-back'))return true;
   var b=document.createElement('button');b.className='tb-back';b.type='button';b.setAttribute('aria-label','العودة إلى قائمة الدروس');
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>';
+  b.innerHTML='<span style="font-size:22px;line-height:1">🏠</span>';
   b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go();});host.appendChild(b);return true;}
  var n=0,iv=setInterval(function(){n++;if(make()||n>80){clearInterval(iv);}},80);})();
 </script>
