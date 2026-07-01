@@ -61,7 +61,7 @@ function speak(txt) {
   if (changed) fs.writeFileSync(MAP_PATH, JSON.stringify(globalMap, null, 2));
 
   // Patch the __NARR_AUDIO__ map in ch1 L5
-  const L5 = path.join(ROOT, 'Interactive book for elementary school chapter 1', 'moosa-lesson-classify 5.html');
+  const L5 = path.join(ROOT, 'chapter-01', 'classify-5.html');
   let src = fs.readFileSync(L5, 'utf8');
 
   // Build the relative paths for the two prompts (relative from ch1 folder → audio/ is one level up)
@@ -83,7 +83,7 @@ function speak(txt) {
       const newMap = 'window.__NARR_AUDIO__=' + JSON.stringify(existing) + ';';
       src = src.slice(0, start) + newMap + src.slice(objEnd + 2);
       fs.writeFileSync(L5, src);
-      console.log('\nPatched __NARR_AUDIO__ in moosa-lesson-classify 5.html');
+      console.log('\nPatched __NARR_AUDIO__ in classify-5.html');
     }
   }
 

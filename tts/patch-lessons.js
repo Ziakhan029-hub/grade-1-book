@@ -200,15 +200,15 @@ function injectMap(src, marker) {
 
 // ── Process files ─────────────────────────────────────────────────────────────
 const FILES_B = [
-  'Interactive book for elementary school chapter 1/moosa-lesson-classify 2.html',
-  'Interactive book for elementary school chapter 1/moosa-lesson-classify 3.html',
-  'Interactive book for elementary school chapter 1/moosa-lesson-classify 4.html',
-  'Interactive book for elementary school chapter 1/moosa-lesson-classify 5.html',
-  'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 1.html',
-  'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 2.html',
-  'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 4.html',
-  'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 5.html',
-  'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 6.html',
+  'chapter-01/classify-2.html',
+  'chapter-01/classify-3.html',
+  'chapter-01/classify-4.html',
+  'chapter-01/classify-5.html',
+  'chapter-02/lesson-1.html',
+  'chapter-02/lesson-2.html',
+  'chapter-02/lesson-4.html',
+  'chapter-02/lesson-5.html',
+  'chapter-02/lesson-6.html',
 ];
 
 for (const rel of FILES_B) {
@@ -231,7 +231,7 @@ for (const rel of FILES_B) {
 
 // Pattern A – classify 1
 (function() {
-  const rel   = 'Interactive book for elementary school chapter 1/moosa-lesson-classify 1.html';
+  const rel   = 'chapter-01/classify-1.html';
   const fpath = path.join(ROOT, rel);
   let src = fs.readFileSync(fpath, 'utf8');
   const orig = src;
@@ -250,7 +250,7 @@ for (const rel of FILES_B) {
 
 // Pattern C – lesson 3
 (function() {
-  const rel   = 'Interactive book for elementary school chapter 2/moosa-chp 2-lesson 3.html';
+  const rel   = 'chapter-02/lesson-3.html';
   const fpath = path.join(ROOT, rel);
   let src = fs.readFileSync(fpath, 'utf8');
   const orig = src;

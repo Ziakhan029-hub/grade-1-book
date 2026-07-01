@@ -60,7 +60,7 @@ function speak(txt) {
   console.log('\nGenerated count words audio.');
 
   // Patch __NARR_AUDIO__ in ch2 lesson 3
-  const L3 = path.join(ROOT, 'Interactive book for elementary school chapter 2', 'moosa-chp 2-lesson 3.html');
+  const L3 = path.join(ROOT, 'chapter-02', 'lesson-3.html');
   let src = fs.readFileSync(L3, 'utf8');
   const sentinel = 'window.__NARR_AUDIO__=';
   const start = src.indexOf(sentinel);
@@ -72,7 +72,7 @@ function speak(txt) {
       Object.assign(existing, additions);
       src = src.slice(0, start) + 'window.__NARR_AUDIO__=' + JSON.stringify(existing) + ';' + src.slice(objEnd + 2);
       fs.writeFileSync(L3, src);
-      console.log('Patched __NARR_AUDIO__ in moosa-chp 2-lesson 3.html');
+      console.log('Patched __NARR_AUDIO__ in lesson-3.html');
     }
   }
 

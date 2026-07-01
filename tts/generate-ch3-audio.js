@@ -14,7 +14,7 @@ if (!KEY) { console.error('Set AZURE_SPEECH_KEY in .env'); process.exit(1); }
 const ROOT      = path.join(__dirname, '..');
 const AUDIO_DIR = path.join(ROOT, 'audio');
 const MAP_PATH  = path.join(__dirname, 'audio-map.json');
-const CH3_DIR   = path.join(ROOT, 'Interactive book for elementary school chapter 3');
+const CH3_DIR   = path.join(ROOT, 'chapter-03');
 
 if (!fs.existsSync(AUDIO_DIR)) fs.mkdirSync(AUDIO_DIR);
 
@@ -69,12 +69,12 @@ const L6_PROMPTS = [
 ];
 
 const LESSONS_MAP = [
-  { file: 'moosa-chp 3-lesson 1.html', prompts: L1_PROMPTS },
-  { file: 'moosa-chp 3-lesson 2.html', prompts: L2_PROMPTS },
-  { file: 'moosa-chp 3-lesson 3.html', prompts: L3_PROMPTS },
-  { file: 'moosa-chp 3-lesson 4.html', prompts: L4_PROMPTS },
-  { file: 'moosa-chp 3-lesson 5.html', prompts: L5_PROMPTS },
-  { file: 'moosa-chp 3-lesson 6.html', prompts: L6_PROMPTS },
+  { file: 'lesson-1.html', prompts: L1_PROMPTS },
+  { file: 'lesson-2.html', prompts: L2_PROMPTS },
+  { file: 'lesson-3.html', prompts: L3_PROMPTS },
+  { file: 'lesson-4.html', prompts: L4_PROMPTS },
+  { file: 'lesson-5.html', prompts: L5_PROMPTS },
+  { file: 'lesson-6.html', prompts: L6_PROMPTS },
 ];
 
 /* ── Narrator IIFE (injected once into each lesson) ── */

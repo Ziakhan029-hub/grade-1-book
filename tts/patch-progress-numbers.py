@@ -11,20 +11,20 @@ import os, re, glob
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ── chapter lesson lists ──────────────────────────────────────────────────────
-CH1_LESSONS = ['moosa-lesson-classify 1.html','moosa-lesson-classify 2.html',
-                'moosa-lesson-classify 3.html','moosa-lesson-classify 4.html',
-                'moosa-lesson-classify 5.html']
+CH1_LESSONS = ['classify-1.html','classify-2.html',
+                'classify-3.html','classify-4.html',
+                'classify-5.html']
 
-CH2_LESSONS = ['moosa-chp 2-lesson 1.html','moosa-chp 2-lesson 2.html',
-                'moosa-chp 2-lesson 3.html','moosa-chp 2-lesson 4.html',
-                'moosa-chp 2-lesson 5.html','moosa-chp 2-lesson 6.html']
+CH2_LESSONS = ['lesson-1.html','lesson-2.html',
+                'lesson-3.html','lesson-4.html',
+                'lesson-5.html','lesson-6.html']
 
-CH3_LESSONS = ['moosa-chp 3-lesson 1.html','moosa-chp 3-lesson 2.html',
-                'moosa-chp 3-lesson 3.html','moosa-chp 3-lesson 4.html',
-                'moosa-chp 3-lesson 5.html','moosa-chp 3-lesson 6.html']
+CH3_LESSONS = ['lesson-1.html','lesson-2.html',
+                'lesson-3.html','lesson-4.html',
+                'lesson-5.html','lesson-6.html']
 
-CH4_LESSONS = ['moosa-chp 4-lesson 1.html','moosa-chp 4-lesson 2.html',
-                'moosa-chp 4-lesson 3.html']
+CH4_LESSONS = ['lesson-1.html','lesson-2.html',
+                'lesson-3.html']
 
 # ── CSS override (injected once; unchanged from previous patch) ───────────────
 CSS_SENTINEL = '/* progress number buttons */'
@@ -103,70 +103,70 @@ def make_render_dots(el_expr, dot_class, lessons, extra_tail=''):
 FILE_CONFIGS = [
     # ch1 classify 2 — el('dots') / dot
     (
-        "Interactive book for elementary school chapter 1/moosa-lesson-classify 2.html",
+        "chapter-01/classify-2.html",
         "el('dots')", "dot", CH1_LESSONS, ""
     ),
     # ch2 L1 — el('dots') / dot  +  score update
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 1.html",
+        "chapter-02/lesson-1.html",
         "el('dots')", "dot", CH2_LESSONS,
         "el('scoreVal').textContent=toAr(score);"
     ),
     # ch2 L2, L4, L6 — g('dots') / ml-dot
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 2.html",
+        "chapter-02/lesson-2.html",
         "g('dots')", "ml-dot", CH2_LESSONS, ""
     ),
     # ch2 L3 — el('dots') / dot
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 3.html",
+        "chapter-02/lesson-3.html",
         "el('dots')", "dot", CH2_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 4.html",
+        "chapter-02/lesson-4.html",
         "g('dots')", "ml-dot", CH2_LESSONS, ""
     ),
     # ch2 L5 — roundRow / round-dot
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 5.html",
+        "chapter-02/lesson-5.html",
         "document.getElementById('roundRow')", "round-dot", CH2_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 6.html",
+        "chapter-02/lesson-6.html",
         "g('dots')", "ml-dot", CH2_LESSONS, ""
     ),
     # ch3 L2-6 — mlEl('mlDots') / dot
     (
-        "Interactive book for elementary school chapter 3/moosa-chp 3-lesson 2.html",
+        "chapter-03/lesson-2.html",
         "mlEl('mlDots')", "dot", CH3_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 3/moosa-chp 3-lesson 3.html",
+        "chapter-03/lesson-3.html",
         "mlEl('mlDots')", "dot", CH3_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 3/moosa-chp 3-lesson 4.html",
+        "chapter-03/lesson-4.html",
         "mlEl('mlDots')", "dot", CH3_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 3/moosa-chp 3-lesson 5.html",
+        "chapter-03/lesson-5.html",
         "mlEl('mlDots')", "dot", CH3_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 3/moosa-chp 3-lesson 6.html",
+        "chapter-03/lesson-6.html",
         "mlEl('mlDots')", "dot", CH3_LESSONS, ""
     ),
     # ch4 L1-3 — mlEl('mlDots') / dot
     (
-        "Interactive book for elementary school chapter 4/moosa-chp 4-lesson 1.html",
+        "chapter-04/lesson-1.html",
         "mlEl('mlDots')", "dot", CH4_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 4/moosa-chp 4-lesson 2.html",
+        "chapter-04/lesson-2.html",
         "mlEl('mlDots')", "dot", CH4_LESSONS, ""
     ),
     (
-        "Interactive book for elementary school chapter 4/moosa-chp 4-lesson 3.html",
+        "chapter-04/lesson-3.html",
         "mlEl('mlDots')", "dot", CH4_LESSONS, ""
     ),
 ]

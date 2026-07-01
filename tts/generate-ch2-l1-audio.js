@@ -71,7 +71,7 @@ function speak(txt) {
   fs.writeFileSync(MAP_PATH, JSON.stringify(globalMap, null, 2));
 
   // Patch __NARR_AUDIO__ in ch2 L1
-  const L1 = path.join(ROOT, 'Interactive book for elementary school chapter 2', 'moosa-chp 2-lesson 1.html');
+  const L1 = path.join(ROOT, 'chapter-02', 'lesson-1.html');
   let src = fs.readFileSync(L1, 'utf8');
 
   const sentinel = 'window.__NARR_AUDIO__=';
@@ -84,7 +84,7 @@ function speak(txt) {
       Object.assign(existing, additions);
       src = src.slice(0, start) + 'window.__NARR_AUDIO__=' + JSON.stringify(existing) + ';' + src.slice(objEnd + 2);
       fs.writeFileSync(L1, src);
-      console.log('\nPatched __NARR_AUDIO__ in moosa-chp 2-lesson 1.html');
+      console.log('\nPatched __NARR_AUDIO__ in lesson-1.html');
     }
   }
 

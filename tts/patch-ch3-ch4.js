@@ -155,15 +155,15 @@ function _mlWsSpeak(txt){
 
 // ── Files to patch ────────────────────────────────────────────────────────────
 const FILES = [
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 1.html',
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 2.html',
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 3.html',
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 4.html',
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 5.html',
-  'Interactive book for elementary school chapter 3/moosa-chp 3-lesson 6.html',
-  'Interactive book for elementary school chapter 4/moosa-chp 4-lesson 1.html',
-  'Interactive book for elementary school chapter 4/moosa-chp 4-lesson 2.html',
-  'Interactive book for elementary school chapter 4/moosa-chp 4-lesson 3.html',
+  'chapter-03/lesson-1.html',
+  'chapter-03/lesson-2.html',
+  'chapter-03/lesson-3.html',
+  'chapter-03/lesson-4.html',
+  'chapter-03/lesson-5.html',
+  'chapter-03/lesson-6.html',
+  'chapter-04/lesson-1.html',
+  'chapter-04/lesson-2.html',
+  'chapter-04/lesson-3.html',
 ];
 
 let changed = 0;

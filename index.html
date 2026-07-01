@@ -128,7 +128,7 @@
 
   <!-- Main content frame -->
   <iframe id="frame"
-    src="Interactive book for elementary school chapter 1/moosa-splash.html"
+    src="chapter-01/splash.html"
     allowfullscreen
     allow="autoplay; microphone"
   ></iframe>
@@ -141,177 +141,177 @@
 <script>
 (function(){
   // ── Config ──────────────────────────────────────────────────────────
-  var ROOT1 = 'Interactive book for elementary school chapter 1/';
+  var ROOT1 = 'chapter-01/';
 
-  var ROOT2 = 'Interactive book for elementary school chapter 2/';
+  var ROOT2 = 'chapter-02/';
 
-  var ROOT3 = 'Interactive book for elementary school chapter 3/';
+  var ROOT3 = 'chapter-03/';
 
-  var ROOT4 = 'Interactive book for elementary school chapter 4/';
+  var ROOT4 = 'chapter-04/';
 
-  var ROOT5 = 'Interactive book for elementary school chapter 5/';
+  var ROOT5 = 'chapter-05/';
 
-  var ROOT8 = 'Interactive book for elementary school chapter 8/';
+  var ROOT8 = 'chapter-08/';
 
-  var ROOT9 = 'Interactive book for elementary school chapter 9/';
+  var ROOT9 = 'chapter-09/';
 
-  var ROOT10 = 'Interactive book for elementary school chapter 10/';
+  var ROOT10 = 'chapter-10/';
 
-  var ROOT11 = 'Interactive book for elementary school chapter 11/';
+  var ROOT11 = 'chapter-11/';
 
-  var ROOT12 = 'Interactive book for elementary school chapter 12/';
+  var ROOT12 = 'chapter-12/';
 
-  var ROOT13 = 'Interactive book for elementary school chapter 13/';
+  var ROOT13 = 'chapter-13/';
 
   var CHAPTERS = {
     ch1: {
       root: ROOT1,
       lessons: [
-        'moosa-lesson-classify 1.html',
-        'moosa-lesson-classify 2.html',
-        'moosa-lesson-classify 3.html',
-        'moosa-lesson-classify 4.html',
-        'moosa-lesson-classify 5.html'
+        'classify-1.html',
+        'classify-2.html',
+        'classify-3.html',
+        'classify-4.html',
+        'classify-5.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '1'
     },
     ch2: {
       root: ROOT2,
       lessons: [
-        'moosa-chp 2-lesson 1.html',
-        'moosa-chp 2-lesson 2.html',
-        'moosa-chp 2-lesson 3.html',
-        'moosa-chp 2-lesson 4.html',
-        'moosa-chp 2-lesson 5.html',
-        'moosa-chp 2-lesson 6.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '2'
     },
     ch3: {
       root: ROOT3,
       lessons: [
-        'moosa-chp 3-lesson 1.html',
-        'moosa-chp 3-lesson 2.html',
-        'moosa-chp 3-lesson 3.html',
-        'moosa-chp 3-lesson 4.html',
-        'moosa-chp 3-lesson 5.html',
-        'moosa-chp 3-lesson 6.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '3'
     },
     ch4: {
       root: ROOT4,
       lessons: [
-        'moosa-chp 4-lesson 1.html',
-        'moosa-chp 4-lesson 2.html',
-        'moosa-chp 4-lesson 3.html',
-        'moosa-chp 4-lesson 4.html',
-        'moosa-chp 4-lesson 5.html',
-        'moosa-chp 4-lesson 6.html',
-        'moosa-chp 4-lesson 7.html',
-        'moosa-chp 4-lesson 8.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html',
+        'lesson-7.html',
+        'lesson-8.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '4'
     },
     ch5: {
       root: ROOT5,
       lessons: [
-        'moosa-chp 5-lesson 1.html',
-        'moosa-chp 5-lesson 2.html',
-        'moosa-chp 5-lesson 3.html',
-        'moosa-chp 5-lesson 4.html',
-        'moosa-chp 5-lesson 5.html',
-        'moosa-chp 5-lesson 6.html',
-        'moosa-chp 5-lesson 7.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html',
+        'lesson-7.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '5'
     },
     ch8: {
       root: ROOT8,
       lessons: [
-        'moosa-chp 8-lesson 1.html',
-        'moosa-chp 8-lesson 2.html',
-        'moosa-chp 8-lesson 3.html',
-        'moosa-chp 8-lesson 4.html',
-        'moosa-chp 8-lesson 5.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '8'
     },
     ch9: {
       root: ROOT9,
       lessons: [
-        'moosa-chp 9-lesson 1.html',
-        'moosa-chp 9-lesson 2.html',
-        'moosa-chp 9-lesson 3.html',
-        'moosa-chp 9-lesson 4.html',
-        'moosa-chp 9-lesson 5.html',
-        'moosa-chp 9-lesson 6.html',
-        'moosa-chp 9-lesson 7.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html',
+        'lesson-7.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '9'
     },
     ch10: {
       root: ROOT10,
       lessons: [
-        'moosa-chp 10-lesson 1.html',
-        'moosa-chp 10-lesson 2.html',
-        'moosa-chp 10-lesson 3.html',
-        'moosa-chp 10-lesson 4.html',
-        'moosa-chp 10-lesson 5.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '10'
     },
     ch11: {
       root: ROOT11,
       lessons: [
-        'moosa-chp 11-lesson 1.html',
-        'moosa-chp 11-lesson 2.html',
-        'moosa-chp 11-lesson 3.html',
-        'moosa-chp 11-lesson 4.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '11'
     },
     ch12: {
       root: ROOT12,
       lessons: [
-        'moosa-chp 12-lesson 1.html',
-        'moosa-chp 12-lesson 2.html',
-        'moosa-chp 12-lesson 3.html',
-        'moosa-chp 12-lesson 4.html',
-        'moosa-chp 12-lesson 5.html',
-        'moosa-chp 12-lesson 6.html',
-        'moosa-chp 12-lesson 7.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html',
+        'lesson-6.html',
+        'lesson-7.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '12'
     },
     ch13: {
       root: ROOT13,
       lessons: [
-        'moosa-chp 13-lesson 1.html',
-        'moosa-chp 13-lesson 2.html',
-        'moosa-chp 13-lesson 3.html',
-        'moosa-chp 13-lesson 4.html',
-        'moosa-chp 13-lesson 5.html'
+        'lesson-1.html',
+        'lesson-2.html',
+        'lesson-3.html',
+        'lesson-4.html',
+        'lesson-5.html'
       ],
-      lessonsPage: ROOT1 + 'moosa-lessons.html',
+      lessonsPage: ROOT1 + 'lessons.html',
       dataId: '13'
     }
   };
 
   // standalone mini-games (not chapter-based) keyed by lessons-page unit id
   var GAMES = {
-    '6': 'Interactive book for elementary school chapter 6/goal-kick-math/index.html',
-    '7': 'Interactive-book-for-elementary-school-chapter-7/Apples/index.html'
+    '6': 'chapter-06/goal-kick/index.html',
+    '7': 'chapter-07/apples/index.html'
   };
 
   // ── State ────────────────────────────────────────────────────────────
@@ -341,10 +341,10 @@
 
   // Remember the current view so a browser refresh restores it (instead of the splash screen)
   function saveView(url) {
-    try { localStorage.setItem('moosa_view', JSON.stringify({ url: url, ch: currentChapter, idx: currentIdx })); } catch(e) {}
+    try { localStorage.setItem('moosa_view2', JSON.stringify({ url: url, ch: currentChapter, idx: currentIdx })); } catch(e) {}
   }
   function readView() {
-    try { return JSON.parse(localStorage.getItem('moosa_view') || 'null'); } catch(e) { return null; }
+    try { return JSON.parse(localStorage.getItem('moosa_view2') || 'null'); } catch(e) { return null; }
   }
 
   // ── Navigation ───────────────────────────────────────────────────────
@@ -397,9 +397,9 @@
       try { saveView(frame.contentWindow.location.href); } catch(e) {}
     }
 
-    if (fname === 'moosa-lessons.html') {
+    if (fname === 'lessons.html') {
       injectLessonsPage();
-    } else if (fname.match(/moosa-lesson-classify|moosa-chp 2-lesson|moosa-chp 3-lesson|moosa-chp 4-lesson|moosa-chp 5-lesson|moosa-chp 8-lesson|moosa-chp 9-lesson|moosa-chp 10-lesson|moosa-chp 11-lesson|moosa-chp 12-lesson|moosa-chp 13-lesson/)) {
+    } else if (fname.match(/^(classify|lesson)-\d+\.html$/)) {
       watchForWin();
     }
   });
@@ -508,10 +508,10 @@
       // Back from a lesson → return to the lessons (unit) page
       currentChapter = null;
       if (winObserver) { try { winObserver.disconnect(); } catch(e){} winObserver = null; }
-      loadUrl(ROOT1 + 'moosa-lessons.html');
+      loadUrl(ROOT1 + 'lessons.html');
     } else if (d.action === 'goBack') {
       // Back from lessons page → go to splash
-      loadUrl(ROOT1 + 'moosa-splash.html');
+      loadUrl(ROOT1 + 'splash.html');
     }
   });
 

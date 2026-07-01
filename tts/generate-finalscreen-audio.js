@@ -13,7 +13,7 @@ if (!KEY) { console.error('Set AZURE_SPEECH_KEY'); process.exit(1); }
 const ROOT      = path.join(__dirname, '..');
 const AUDIO_DIR = path.join(ROOT, 'audio');
 
-// Final screen question (add then trace the answer). ok/done audios shared & already exist.
+// final-screen question (add then trace the answer). ok/done audios shared & already exist.
 const Q = 'اجمعْ واكتبِ الناتج';
 
 const hash = t => crypto.createHash('md5').update(t).digest('hex').slice(0,8);

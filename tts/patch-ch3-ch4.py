@@ -10,8 +10,8 @@ import os, glob, re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FILES = sorted(
-    glob.glob(os.path.join(BASE, "Interactive book for elementary school chapter 3", "*.html")) +
-    glob.glob(os.path.join(BASE, "Interactive book for elementary school chapter 4", "*.html"))
+    glob.glob(os.path.join(BASE, "chapter-03", "*.html")) +
+    glob.glob(os.path.join(BASE, "chapter-04", "*.html"))
 )
 
 # ── Pieces to find and remove/replace ────────────────────────────────────────

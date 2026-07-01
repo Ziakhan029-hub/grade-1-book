@@ -78,47 +78,47 @@ JS_TEMPLATE = """<script>
 CH3_L1_TOPBAR = """<div class="top-bar" style="position:fixed;top:0;left:0;width:100%;z-index:9999;background:linear-gradient(135deg,#F59E0B,#D97706);display:flex;align-items:center;justify-content:center;padding:8px 12px;gap:8px;box-shadow:0 2px 8px rgba(120,60,0,.18);"></div>"""
 
 # ── Chapter lesson lists ──────────────────────────────────────────────────────
-CH1 = ['moosa-lesson-classify 1.html','moosa-lesson-classify 2.html',
-        'moosa-lesson-classify 3.html','moosa-lesson-classify 4.html',
-        'moosa-lesson-classify 5.html']
+CH1 = ['classify-1.html','classify-2.html',
+        'classify-3.html','classify-4.html',
+        'classify-5.html']
 
-CH2 = ['moosa-chp 2-lesson 1.html','moosa-chp 2-lesson 2.html',
-        'moosa-chp 2-lesson 3.html','moosa-chp 2-lesson 4.html',
-        'moosa-chp 2-lesson 5.html','moosa-chp 2-lesson 6.html']
+CH2 = ['lesson-1.html','lesson-2.html',
+        'lesson-3.html','lesson-4.html',
+        'lesson-5.html','lesson-6.html']
 
-CH3 = ['moosa-chp 3-lesson 1.html','moosa-chp 3-lesson 2.html',
-        'moosa-chp 3-lesson 3.html','moosa-chp 3-lesson 4.html',
-        'moosa-chp 3-lesson 5.html','moosa-chp 3-lesson 6.html']
+CH3 = ['lesson-1.html','lesson-2.html',
+        'lesson-3.html','lesson-4.html',
+        'lesson-5.html','lesson-6.html']
 
-CH4 = ['moosa-chp 4-lesson 1.html','moosa-chp 4-lesson 2.html',
-        'moosa-chp 4-lesson 3.html']
+CH4 = ['lesson-1.html','lesson-2.html',
+        'lesson-3.html']
 
 # ── Files to patch: (relative_path, lesson_list, is_fragment) ────────────────
 FILES = [
     # Ch1 L2-5
-    ("Interactive book for elementary school chapter 1/moosa-lesson-classify 2.html", CH1, False),
-    ("Interactive book for elementary school chapter 1/moosa-lesson-classify 3.html", CH1, False),
-    ("Interactive book for elementary school chapter 1/moosa-lesson-classify 4.html", CH1, False),
-    ("Interactive book for elementary school chapter 1/moosa-lesson-classify 5.html", CH1, False),
+    ("chapter-01/classify-2.html", CH1, False),
+    ("chapter-01/classify-3.html", CH1, False),
+    ("chapter-01/classify-4.html", CH1, False),
+    ("chapter-01/classify-5.html", CH1, False),
     # Ch2 L1-6
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 1.html", CH2, False),
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 2.html", CH2, False),
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 3.html", CH2, False),
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 4.html", CH2, False),
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 5.html", CH2, False),
-    ("Interactive book for elementary school chapter 2/moosa-chp 2-lesson 6.html", CH2, False),
+    ("chapter-02/lesson-1.html", CH2, False),
+    ("chapter-02/lesson-2.html", CH2, False),
+    ("chapter-02/lesson-3.html", CH2, False),
+    ("chapter-02/lesson-4.html", CH2, False),
+    ("chapter-02/lesson-5.html", CH2, False),
+    ("chapter-02/lesson-6.html", CH2, False),
     # Ch3 L1 — fragment file, no top-bar
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 1.html", CH3, True),
+    ("chapter-03/lesson-1.html", CH3, True),
     # Ch3 L2-6
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 2.html", CH3, False),
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 3.html", CH3, False),
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 4.html", CH3, False),
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 5.html", CH3, False),
-    ("Interactive book for elementary school chapter 3/moosa-chp 3-lesson 6.html", CH3, False),
+    ("chapter-03/lesson-2.html", CH3, False),
+    ("chapter-03/lesson-3.html", CH3, False),
+    ("chapter-03/lesson-4.html", CH3, False),
+    ("chapter-03/lesson-5.html", CH3, False),
+    ("chapter-03/lesson-6.html", CH3, False),
     # Ch4 L1-3
-    ("Interactive book for elementary school chapter 4/moosa-chp 4-lesson 1.html", CH4, False),
-    ("Interactive book for elementary school chapter 4/moosa-chp 4-lesson 2.html", CH4, False),
-    ("Interactive book for elementary school chapter 4/moosa-chp 4-lesson 3.html", CH4, False),
+    ("chapter-04/lesson-1.html", CH4, False),
+    ("chapter-04/lesson-2.html", CH4, False),
+    ("chapter-04/lesson-3.html", CH4, False),
 ]
 
 def make_js(lessons):

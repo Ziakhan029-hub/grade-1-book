@@ -10,16 +10,16 @@ import os, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FILES = [
-    "Interactive book for elementary school chapter 1/moosa-lesson-classify 1.html",
-    "Interactive book for elementary school chapter 1/moosa-lesson-classify 2.html",
-    "Interactive book for elementary school chapter 1/moosa-lesson-classify 3.html",
-    "Interactive book for elementary school chapter 1/moosa-lesson-classify 4.html",
-    "Interactive book for elementary school chapter 1/moosa-lesson-classify 5.html",
-    "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 1.html",
-    "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 2.html",
-    "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 4.html",
-    "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 5.html",
-    "Interactive book for elementary school chapter 2/moosa-chp 2-lesson 6.html",
+    "chapter-01/classify-1.html",
+    "chapter-01/classify-2.html",
+    "chapter-01/classify-3.html",
+    "chapter-01/classify-4.html",
+    "chapter-01/classify-5.html",
+    "chapter-02/lesson-1.html",
+    "chapter-02/lesson-2.html",
+    "chapter-02/lesson-4.html",
+    "chapter-02/lesson-5.html",
+    "chapter-02/lesson-6.html",
 ]
 
 # ── Fix 1: hide → remove + null ──────────────────────────────────────────────
