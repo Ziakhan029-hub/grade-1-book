@@ -260,11 +260,11 @@ function renderDots(){var c=mlEl('mlDots');c.innerHTML='';var cur=decodeURICompo
     b.addEventListener('click',function(){ if(i===ci)return; if(window.parent&&window.parent!==window)window.parent.postMessage({action:'navigateLesson',file:lf},'*'); else location.href=lf; });c.appendChild(b);});}
 
 /* ── guide hand ── */
-function scheduleHand(getTarget,delay){clearTimeout(mlHandTimer);mlHandTimer=setTimeout(function(){
+function scheduleHand(getTarget,delay){clearTimeout(mlHandTimer);clearTimeout(window.__mlHandT2__);window.__mlHandT2__=setTimeout(function(){try{if(typeof mlSolved!=='undefined'&&mlSolved)return;if(typeof PROMPT!=='undefined')mlSpeak(PROMPT);var _s=document.querySelector('.say-btn');if(_s){_s.classList.add('ml-hear-pulse');setTimeout(function(){_s.classList.remove('ml-hear-pulse');},2600);}}catch(e){}},delay||2600);mlHandTimer=setTimeout(function(){
   if(mlSolved)return;var t=getTarget();if(!t)return;var sc=mlEl('mlScreen').getBoundingClientRect(),r=t.getBoundingClientRect();
   var h=document.createElement('div');h.className='guide-hand';h.textContent='👆';h.style.left=(r.left-sc.left+r.width*0.5-8)+'px';h.style.top=(r.top-sc.top+r.height*0.5)+'px';
-  mlEl('mlScreen').appendChild(h);},delay||2600);}
-function dismissHand(){clearTimeout(mlHandTimer);var h=mlEl('mlScreen').querySelector('.guide-hand');if(h){h.style.animation='none';h.style.opacity='0';setTimeout(function(){h.remove();},200);}}
+  mlEl('mlScreen').appendChild(h);},(delay||2600)+6000);}
+function dismissHand(){clearTimeout(mlHandTimer);clearTimeout(window.__mlHandT2__);var h=mlEl('mlScreen').querySelector('.guide-hand');if(h){h.style.animation='none';h.style.opacity='0';setTimeout(function(){h.remove();},200);}}
 
 /* ── render one step ── */
 function pvUpdate(){const v=mlT*10+mlO;mlEl('mlRT').textContent=toAr(mlT);mlEl('mlRO').textContent=toAr(mlO);mlEl('mlRV').textContent=toAr(v);
@@ -389,7 +389,7 @@ renderStep();
  function getIdx(){try{if(typeof mlStepIdx!=='undefined')return mlStepIdx;}catch(e){}return 0;}
  function getTotal(){try{if(typeof ML_STEPS!=='undefined'&&ML_STEPS.length)return ML_STEPS.length;}catch(e){}return 0;}
  var busy=false;function render(){if(busy)return;var total=getTotal();if(!total)return;var idx=getIdx(),key=idx+'/'+total;if(c._qk===key)return;c._qk=key;busy=true;
-  c.innerHTML='';for(var i=0;i<total;i++){var d=document.createElement('span');d.className='qdot'+(i===idx?' active':i<idx?' done':'');c.appendChild(d);}busy=false;}
+  c.innerHTML='';if(total>8){var w=document.createElement('span');w.className='qbar';var fl=document.createElement('i');fl.className='qbar-fill';fl.style.width=Math.max(8,Math.round(idx/(total-1)*100))+'%';w.appendChild(fl);c.appendChild(w);}else{for(var i=0;i<total;i++){var d=document.createElement('span');d.className='qdot'+(i===idx?' active':i<idx?' done':'');c.appendChild(d);}}busy=false;}
  setInterval(render,350);render();})();
 </script>
 <style id="ch-parity-skin">
@@ -450,4 +450,24 @@ renderStep();
 <style id="ml-hear-pulse-css">
 .ml-hear-pulse{animation:mlHearPulse 1s ease-in-out infinite !important;}
 @keyframes mlHearPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0),0 4px 0 rgba(0,0,0,.25);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(250,204,21,.5),0 4px 0 rgba(0,0,0,.25);transform:scale(1.1)}}
+</style>
+
+<style id="kid-design-css">
+/* kid top bar: home + step dots only */
+.top-bar .tb-top{display:none!important}
+.top-bar .lsn-btn{display:none!important}
+.top-bar .tb-score,.top-bar .score-label,.top-bar .score-val{display:none!important}
+.ml-widget .top-bar{min-height:54px!important;padding:8px 14px!important}
+/* win card: stars are the reward; no numeric score */
+.win-score-row{display:none!important}
+.win-overlay{z-index:10000!important}
+/* one speaker position everywhere */
+.ml-widget .say-btn,#mlSpeakerBtn{position:absolute!important;left:auto!important;right:16px!important;bottom:18px!important}
+/* win buttons: primary التالي, secondary إعادة */
+.win-btns{align-items:center!important;gap:12px!important}
+.btn-win-next,.win-btns .btn-win:first-child{flex:0 1 auto!important;background:linear-gradient(135deg,#4ade80 0%,#22c55e 55%,#16a34a 100%)!important;box-shadow:0 6px 0 #15803d,0 8px 20px rgba(22,163,74,.3)!important;font-size:21px!important;padding:15px 36px!important}
+.btn-win-repeat,.win-btns .btn-win:nth-child(2){flex:0 1 auto!important;background:rgba(255,255,255,.12)!important;border:3px solid rgba(255,255,255,.65)!important;box-shadow:none!important;font-size:15px!important;padding:10px 20px!important}
+/* slim progress bar (used when steps > 8) */
+.ml-widget .qbar{display:inline-block;width:132px;height:10px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;vertical-align:middle}
+.ml-widget .qbar-fill{display:block;height:100%;border-radius:999px;background:#fff;transition:width .35s}
 </style>

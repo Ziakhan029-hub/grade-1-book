@@ -146,6 +146,10 @@ body{font-family:var(--font-b);display:flex;align-items:center;justify-content:c
   transition:transform .12s var(--ease-b);-webkit-tap-highlight-color:transparent;}
 .btn-part:active{transform:translateY(3px);box-shadow:0 3px 0 #6d28d9}
 .btn-part .ico{font-size:22px;line-height:1}
+
+/* soft fade above the bottom button — hints that the unit list scrolls */
+.hub-fade{position:absolute;left:0;right:0;bottom:70px;height:34px;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,rgba(238,244,255,0) 0%,rgba(238,244,255,.96) 100%);}
 </style>
 </head>
 <body>
@@ -216,19 +220,19 @@ body{font-family:var(--font-b);display:flex;align-items:center;justify-content:c
     </button>
 
     <button class="lesson" data-id="10" data-part="2" style="--c1:#4ade80;--c2:#16a34a">
-      <span class="tile" aria-hidden="true">📏</span>
+      <span class="tile" aria-hidden="true">🦒</span>
       <span class="lesson-label">القياس</span>
       <span class="say-name" role="button" tabindex="0" aria-label="استمع للاسم">🔊</span>
     </button>
 
     <button class="lesson" data-id="11" data-part="2" style="--c1:#818cf8;--c2:#4f46e5">
-      <span class="tile" aria-hidden="true">🔁</span>
+      <span class="tile" aria-hidden="true">🌈</span>
       <span class="lesson-label">أنماط الأعداد</span>
       <span class="say-name" role="button" tabindex="0" aria-label="استمع للاسم">🔊</span>
     </button>
 
     <button class="lesson" data-id="12" data-part="2" style="--c1:#f472b6;--c2:#db2777">
-      <span class="tile" aria-hidden="true">📐</span>
+      <span class="tile" aria-hidden="true">🔷</span>
       <span class="lesson-label">الأشكال الهندسية والكسور</span>
       <span class="say-name" role="button" tabindex="0" aria-label="استمع للاسم">🔊</span>
     </button>
@@ -241,6 +245,7 @@ body{font-family:var(--font-b);display:flex;align-items:center;justify-content:c
 
   </div>
 
+  <div class="hub-fade" aria-hidden="true"></div>
   <div class="bottom">
     <button class="btn-part" id="partToggle" aria-label="تبديل الجزء"><span class="ico">📗</span> <span class="lbl">الجزء الثاني</span></button>
   </div>

@@ -665,8 +665,7 @@ window.addEventListener('resize',function(){sizeCanvas();drawGuide();});
     var idx=getIdx(),key=idx+'/'+total;
     if(c._qk===key)return;
     c._qk=key;_busy=true;obs.disconnect();
-    c.innerHTML='';
-    for(var i=0;i<total;i++){var d=document.createElement('span');d.className='qdot'+(i===idx?' active':i<idx?' done':'');c.appendChild(d);}
+    c.innerHTML='';if(total>8){var w=document.createElement('span');w.className='qbar';var fl=document.createElement('i');fl.className='qbar-fill';fl.style.width=Math.max(8,Math.round(idx/(total-1)*100))+'%';w.appendChild(fl);c.appendChild(w);}else{for(var i=0;i<total;i++){var d=document.createElement('span');d.className='qdot'+(i===idx?' active':i<idx?' done':'');c.appendChild(d);}}
     _busy=false;obs.observe(c,{childList:true});
   }
   if(typeof renderDots!=='undefined'){
@@ -926,3 +925,23 @@ window.addEventListener('resize',function(){sizeCanvas();drawGuide();});
   },{once:true,passive:true});
 })();
 </script>
+
+<style id="kid-design-css">
+/* kid top bar: home + step dots only */
+.top-bar .tb-top{display:none!important}
+.top-bar .lsn-btn{display:none!important}
+.top-bar .tb-score,.top-bar .score-label,.top-bar .score-val{display:none!important}
+.ml-widget .top-bar{min-height:54px!important;padding:8px 14px!important}
+/* win card: stars are the reward; no numeric score */
+.win-score-row{display:none!important}
+.win-overlay{z-index:10000!important}
+/* one speaker position everywhere */
+.ml-widget .say-btn,#mlSpeakerBtn{position:absolute!important;left:auto!important;right:16px!important;bottom:18px!important}
+/* win buttons: primary التالي, secondary إعادة */
+.win-btns{align-items:center!important;gap:12px!important}
+.btn-win-next,.win-btns .btn-win:first-child{flex:0 1 auto!important;background:linear-gradient(135deg,#4ade80 0%,#22c55e 55%,#16a34a 100%)!important;box-shadow:0 6px 0 #15803d,0 8px 20px rgba(22,163,74,.3)!important;font-size:21px!important;padding:15px 36px!important}
+.btn-win-repeat,.win-btns .btn-win:nth-child(2){flex:0 1 auto!important;background:rgba(255,255,255,.12)!important;border:3px solid rgba(255,255,255,.65)!important;box-shadow:none!important;font-size:15px!important;padding:10px 20px!important}
+/* slim progress bar (used when steps > 8) */
+.ml-widget .qbar{display:inline-block;width:132px;height:10px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;vertical-align:middle}
+.ml-widget .qbar-fill{display:block;height:100%;border-radius:999px;background:#fff;transition:width .35s}
+</style>

@@ -195,10 +195,18 @@
   .gk-btn-replay { background: linear-gradient(180deg,#4ade80,#16a34a); }
   .gk-btn-menu { background: linear-gradient(180deg,#1cb0f6,#0a84c2); }
   .gk-btn:active { transform: translateY(0.7cqw); box-shadow: 0 0.6cqw 0 rgba(0,0,0,.25); }
+
+  /* cover the English text baked into the house sign with an Arabic plank */
+  .ar-sign { position:absolute; left:2cqw; top:34cqh; width:30cqw; height:9.2cqh; z-index:7;
+    display:flex; align-items:center; justify-content:center; transform:rotate(-1.5deg);
+    background:linear-gradient(180deg,#8a5a2b,#6b4423); border:0.6cqw solid #4d2f17; border-radius:1.6cqw;
+    color:#ffe8c2; font-weight:900; font-size:4.2cqw; text-shadow:0 1px 0 rgba(0,0,0,.45);
+    box-shadow:inset 0 0.5cqw 0 rgba(255,255,255,.14), 0 0.8cqw 1.6cqw rgba(0,0,0,.3); pointer-events:none; }
 </style>
 </head>
 <body>
 <div id="app">
+  <div class="ar-sign">مغامرة الطرح</div>
   <!-- HUD -->
   <div class="hud">
     <div class="hud-group">
