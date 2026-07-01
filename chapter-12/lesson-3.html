@@ -2,16 +2,57 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-/* Single narration channel: starting any spoken clip stops the previous one (prevents audio overlap). */
+/* Narration channel v2: long clips (instructions) still interrupt each other
+   immediately, but short clips (number words, praise; <=2.2s) are never cut
+   mid-word — the newest request plays right after the current clip ends and
+   intermediate requests are skipped. Tap/win blips use WebAudio, unaffected. */
 (function(){
-  if(window.__mlAudioBus__)return; window.__mlAudioBus__=1;
-  var cur=null;
-  try{ var P=window.HTMLAudioElement&&HTMLAudioElement.prototype;
-    if(P&&P.play){ var op=P.play;
-      P.play=function(){ if(cur&&cur!==this){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}} cur=this;
-        try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){} return op.apply(this,arguments); }; } }catch(e){}
-  try{ var ss=window.speechSynthesis;
-    if(ss&&ss.speak){ var osp=ss.speak; ss.speak=function(u){if(cur){try{cur.pause();}catch(e){}}try{return osp.call(ss,u);}catch(e){}}; } }catch(e){}
+  if(window.__mlAudioBusV2__)return; window.__mlAudioBusV2__=1; window.__mlAudioBus__=1;
+  var cur=null, pending=null, pendT=null, SHORT=2.2, op=null;
+  function clearPend(){ pending=null; if(pendT){clearTimeout(pendT);pendT=null;} }
+  function playNow(a){
+    if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+    cur=a;
+    try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.catch)r.catch(function(){}); }catch(e){}
+  }
+  function firePending(c){
+    if(!pending||cur!==c)return;
+    var p=pending; clearPend(); playNow(p);
+  }
+  try{
+    var P=window.HTMLAudioElement&&HTMLAudioElement.prototype;
+    if(P&&P.play){
+      op=P.play;
+      P.play=function(){
+        var a=this;
+        if(cur&&cur!==a&&!cur.paused&&!cur.ended){
+          var d=cur.duration;
+          if(d&&isFinite(d)&&d<=SHORT){
+            pending=a;
+            if(pendT)clearTimeout(pendT);
+            var c=cur, rem=Math.max(0,(d-(cur.currentTime||0)))*1000+400;
+            var h=function(){ try{c.removeEventListener('ended',h);}catch(e){} firePending(c); };
+            try{c.addEventListener('ended',h);}catch(e){}
+            pendT=setTimeout(h, rem);
+            return Promise.resolve();
+          }
+        }
+        clearPend();
+        if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+        cur=a;
+        try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+        return op.apply(this,arguments);
+      };
+    }
+  }catch(e){}
+  try{
+    var ss=window.speechSynthesis;
+    if(ss&&ss.speak){
+      var osp=ss.speak;
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} try{return osp.call(ss,u);}catch(e){} };
+    }
+  }catch(e){}
 })();
 </script>
 <meta charset="UTF-8">
@@ -282,12 +323,10 @@ function mlHandleWinNext(){if(window.parent&&window.parent!==window){window.pare
 
 /* ── first-gesture autoplay gate + "tap to hear" hint ── */
 window.addEventListener('load',function(){var heard=false,hint=null;
-  function rm(){if(hint&&hint.parentNode){hint.parentNode.removeChild(hint);hint=null;}}
+  function rm(){if(hint){try{hint.classList.remove('ml-hear-pulse');}catch(e){}hint=null;}}
   document.addEventListener('play',function(){heard=true;rm();},true);
   document.addEventListener('pointerdown',function(){if(!heard){heard=true;mlSpeak(PROMPT);}rm();},{once:true,passive:true});
-  setTimeout(function(){if(heard||hint)return;hint=document.createElement('div');hint.textContent='اسمع 🔊';
-    hint.style.cssText='position:absolute;bottom:74px;right:14px;z-index:80;background:#1F1F1F;color:#fff;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-weight:800;font-size:14px;padding:7px 13px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:mlHintPulse 1s ease-in-out infinite;pointer-events:none;';
-    (document.querySelector('.ml-widget')||document.body).appendChild(hint);},2200);
+  setTimeout(function(){if(heard||hint)return;hint=document.getElementById('mlSpeakerBtn')||document.querySelector('.say-btn');if(hint)hint.classList.add('ml-hear-pulse');},2200);
   setTimeout(rm,9000);});
 
 /* ── resume: keep the current question + score across a page refresh ── */
@@ -386,3 +425,8 @@ renderStep();
 
 </body>
 </html>
+
+<style id="ml-hear-pulse-css">
+.ml-hear-pulse{animation:mlHearPulse 1s ease-in-out infinite !important;}
+@keyframes mlHearPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0),0 4px 0 rgba(0,0,0,.25);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(250,204,21,.5),0 4px 0 rgba(0,0,0,.25);transform:scale(1.1)}}
+</style>

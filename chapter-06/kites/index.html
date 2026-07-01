@@ -2,17 +2,45 @@
 <html lang="ar">
 <head>
 <script>
-/* Single narration channel: starting any spoken clip stops the previous one (prevents audio overlap). Tap/win blips use WebAudio and are unaffected. */
+/* Narration channel v2: long clips (instructions) still interrupt each other
+   immediately, but short clips (number words, praise; <=2.2s) are never cut
+   mid-word — the newest request plays right after the current clip ends and
+   intermediate requests are skipped. Tap/win blips use WebAudio, unaffected. */
 (function(){
-  if(window.__mlAudioBus__)return; window.__mlAudioBus__=1;
-  var cur=null;
+  if(window.__mlAudioBusV2__)return; window.__mlAudioBusV2__=1; window.__mlAudioBus__=1;
+  var cur=null, pending=null, pendT=null, SHORT=2.2, op=null;
+  function clearPend(){ pending=null; if(pendT){clearTimeout(pendT);pendT=null;} }
+  function playNow(a){
+    if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+    cur=a;
+    try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.catch)r.catch(function(){}); }catch(e){}
+  }
+  function firePending(c){
+    if(!pending||cur!==c)return;
+    var p=pending; clearPend(); playNow(p);
+  }
   try{
     var P=window.HTMLAudioElement&&HTMLAudioElement.prototype;
     if(P&&P.play){
-      var op=P.play;
+      op=P.play;
       P.play=function(){
-        if(cur&&cur!==this){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
-        cur=this;
+        var a=this;
+        if(cur&&cur!==a&&!cur.paused&&!cur.ended){
+          var d=cur.duration;
+          if(d&&isFinite(d)&&d<=SHORT){
+            pending=a;
+            if(pendT)clearTimeout(pendT);
+            var c=cur, rem=Math.max(0,(d-(cur.currentTime||0)))*1000+400;
+            var h=function(){ try{c.removeEventListener('ended',h);}catch(e){} firePending(c); };
+            try{c.addEventListener('ended',h);}catch(e){}
+            pendT=setTimeout(h, rem);
+            return Promise.resolve();
+          }
+        }
+        clearPend();
+        if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+        cur=a;
         try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
         return op.apply(this,arguments);
       };
@@ -22,7 +50,7 @@
     var ss=window.speechSynthesis;
     if(ss&&ss.speak){
       var osp=ss.speak;
-      ss.speak=function(u){if(cur){try{cur.pause();}catch(e){}}try{return osp.call(ss,u);}catch(e){}};
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
 })();
@@ -397,3 +425,21 @@ el.app.addEventListener("pointerdown", () => {
 <script>/* mark-chapter-done */(function(){var w=document.querySelector(".gk-win, .fs-win");if(!w)return;function m(){if(w.classList.contains("show")){try{localStorage.setItem("moosa_done_ch6","1");}catch(e){}}}new MutationObserver(m).observe(w,{attributes:true,attributeFilter:["class"]});m();})();</script>
 </body>
 </html>
+
+<script>
+/* Kid-UX: first-gesture narration — if autoplay was blocked, the first tap asks the question */
+(function(){
+  if(window.__mlFirstGesture__)return; window.__mlFirstGesture__=1;
+  var heard=false;
+  document.addEventListener('play',function(){heard=true;},true);
+  document.addEventListener('pointerdown',function(){
+    if(heard)return; heard=true;
+    try{
+      var lk=false;
+      if(typeof locked!=='undefined')lk=!!locked;
+      else if(typeof state!=='undefined'&&state&&typeof state.locked!=='undefined')lk=!!state.locked;
+      if(!lk&&typeof askQuestion==='function')askQuestion();
+    }catch(e){}
+  },{once:true,passive:true});
+})();
+</script>

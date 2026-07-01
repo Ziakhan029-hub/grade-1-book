@@ -2,17 +2,45 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-/* Single narration channel: starting any spoken clip stops the previous one (prevents audio overlap). Tap/win blips use WebAudio and are unaffected. */
+/* Narration channel v2: long clips (instructions) still interrupt each other
+   immediately, but short clips (number words, praise; <=2.2s) are never cut
+   mid-word — the newest request plays right after the current clip ends and
+   intermediate requests are skipped. Tap/win blips use WebAudio, unaffected. */
 (function(){
-  if(window.__mlAudioBus__)return; window.__mlAudioBus__=1;
-  var cur=null;
+  if(window.__mlAudioBusV2__)return; window.__mlAudioBusV2__=1; window.__mlAudioBus__=1;
+  var cur=null, pending=null, pendT=null, SHORT=2.2, op=null;
+  function clearPend(){ pending=null; if(pendT){clearTimeout(pendT);pendT=null;} }
+  function playNow(a){
+    if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+    cur=a;
+    try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.catch)r.catch(function(){}); }catch(e){}
+  }
+  function firePending(c){
+    if(!pending||cur!==c)return;
+    var p=pending; clearPend(); playNow(p);
+  }
   try{
     var P=window.HTMLAudioElement&&HTMLAudioElement.prototype;
     if(P&&P.play){
-      var op=P.play;
+      op=P.play;
       P.play=function(){
-        if(cur&&cur!==this){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
-        cur=this;
+        var a=this;
+        if(cur&&cur!==a&&!cur.paused&&!cur.ended){
+          var d=cur.duration;
+          if(d&&isFinite(d)&&d<=SHORT){
+            pending=a;
+            if(pendT)clearTimeout(pendT);
+            var c=cur, rem=Math.max(0,(d-(cur.currentTime||0)))*1000+400;
+            var h=function(){ try{c.removeEventListener('ended',h);}catch(e){} firePending(c); };
+            try{c.addEventListener('ended',h);}catch(e){}
+            pendT=setTimeout(h, rem);
+            return Promise.resolve();
+          }
+        }
+        clearPend();
+        if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
+        cur=a;
         try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
         return op.apply(this,arguments);
       };
@@ -22,7 +50,7 @@
     var ss=window.speechSynthesis;
     if(ss&&ss.speak){
       var osp=ss.speak;
-      ss.speak=function(u){if(cur){try{cur.pause();}catch(e){}}try{return osp.call(ss,u);}catch(e){}};
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
 })();
@@ -1045,7 +1073,7 @@ mlRenderStep();
   }
   var HOLD=5000, lastReRun=0;
   document.addEventListener('animationstart', function(e){
-    if(!e || e.animationName!=='mlCountdownShrink') return;
+    if(!e || (e.animationName!=='mlCountdownShrink' && e.animationName!=='mlCdShrink')) return;
     if(Date.now()-lastReRun < 250) return;     /* swallow only our own re-run; every real round is processed */
     var fill=e.target; if(!fill) return;
     var bar=(fill.closest&&fill.closest('.countdown-bar'))||fill.parentElement;
@@ -1053,13 +1081,13 @@ mlRenderStep();
     if(!canAdvance()) return;                   /* safety: never take over if we can't advance */
     clearLessonTimers();                         /* stop the lesson's quick auto-advance */
     lastReRun=Date.now();
-    try{ fill.style.animation='none'; void fill.offsetWidth; fill.style.animation='mlCountdownShrink '+(HOLD/1000)+'s linear forwards'; }catch(e){}
+    try{ fill.style.animation='none'; void fill.offsetWidth; fill.style.animation=e.animationName+' '+(HOLD/1000)+'s linear forwards'; }catch(e){}
     var txt=bar.querySelector('.countdown-txt');
     if(txt){ txt.textContent='التالي ›'; txt.style.fontSize='20px'; txt.style.fontWeight='800'; }
     bar.style.cursor='pointer';
     try{ bar.setAttribute('role','button'); bar.setAttribute('aria-label','التالي'); }catch(e){}
     var gone=false, ft=null;
-    function go(){ if(gone)return; gone=true; try{ if(ft)clearTimeout(ft); }catch(e){} if(bar.__goH){ bar.removeEventListener('click', bar.__goH); bar.__goH=null; } advance(); }
+    function go(){ if(gone)return; gone=true; try{ if(ft)clearTimeout(ft); }catch(e){} if(bar.__goH){ bar.removeEventListener('click', bar.__goH); bar.__goH=null; } try{ fill.style.animation=''; fill.classList.remove('run'); }catch(e){} advance(); }
     if(bar.__goH) bar.removeEventListener('click', bar.__goH);
     bar.__goH=go; bar.addEventListener('click', go);
     ft=setTimeout(go, HOLD);                     /* gentle fallback — slower than the old 3s, never a dead-end */
@@ -1068,15 +1096,12 @@ mlRenderStep();
   /* ---- #3 "tap to hear" hint if the prompt audio did not autoplay ---- */
   window.addEventListener('load', function(){
     var heard=false, hint=null;
-    function rm(){ if(hint&&hint.parentNode){ hint.parentNode.removeChild(hint); hint=null; } }
+    function rm(){if(hint){try{hint.classList.remove('ml-hear-pulse');}catch(e){}hint=null;}}
     document.addEventListener('play', function(){ heard=true; rm(); }, true);
     document.addEventListener('pointerdown', function(){ heard=true; rm(); }, {once:true,passive:true});
     setTimeout(function(){
       if(heard||hint) return;
-      hint=document.createElement('div');
-      hint.textContent='اسمع 🔊';
-      hint.style.cssText='position:absolute;bottom:74px;right:14px;z-index:10000;background:#1F1F1F;color:#fff;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-weight:800;font-size:14px;padding:7px 13px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:mlHintPulse 1s ease-in-out infinite;pointer-events:none;';
-      (document.querySelector('.ml-widget')||document.body).appendChild(hint);
+      hint=document.getElementById('mlSpeakerBtn')||document.querySelector('.say-btn');if(hint)hint.classList.add('ml-hear-pulse');
     }, 2200);
     setTimeout(rm, 9000);
   });
@@ -1121,5 +1146,27 @@ mlRenderStep();
     if(!box || !sel) return;
     var item=sel; clearSel(); place(item, box);
   });
+})();
+</script>
+
+<style id="ml-hear-pulse-css">
+.ml-hear-pulse{animation:mlHearPulse 1s ease-in-out infinite !important;}
+@keyframes mlHearPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0),0 4px 0 rgba(0,0,0,.25);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(250,204,21,.5),0 4px 0 rgba(0,0,0,.25);transform:scale(1.1)}}
+</style>
+
+<script>
+/* Kid-UX: first-gesture narration — if autoplay was blocked, the first tap speaks the prompt */
+(function(){
+  if(window.__mlFirstGesture__)return; window.__mlFirstGesture__=1;
+  var heard=false;
+  document.addEventListener('play',function(){heard=true;},true);
+  document.addEventListener('pointerdown',function(){
+    if(heard)return; heard=true;
+    try{
+      var t=window.mlCurSay||((typeof ML_STEPS!=='undefined'&&ML_STEPS[(typeof mlStepIdx!=='undefined'?mlStepIdx:0)])||{}).say;
+      if(t&&typeof mlSpeak==='function'){ mlSpeak(t); return; }
+      var b=document.getElementById('mlSpeakerBtn'); if(b)b.click();
+    }catch(e){}
+  },{once:true,passive:true});
 })();
 </script>
