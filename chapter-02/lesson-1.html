@@ -317,6 +317,8 @@ html, body {
 /* ── Scene image — right column, fills all height ── */
 .mini-scene-wrap {
   flex: 1; min-width: 0; min-height: 0;
+  /* keep the frame close to the artwork ratio so the child first sees the WHOLE scene */
+  aspect-ratio: 71 / 100; align-self: center; max-height: 100%;
   border-radius: 14px; overflow: hidden;
   border: none; position: relative;
   background: transparent;
@@ -325,6 +327,24 @@ html, body {
   width: 100%; height: 100%; object-fit: cover;
   object-position: center top;
   display: block; position: absolute; inset: 0;
+}
+/* camera layer: the image + item rings zoom together */
+.scene-inner {
+  position: absolute; inset: 0;
+  transition: transform 1.15s cubic-bezier(.25,.8,.3,1);
+  will-change: transform;
+}
+/* ring around each asked-about item */
+.scene-ring {
+  position: absolute; transform: translate(-50%,-50%);
+  border: 4px dashed #f59e0b; border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 2px 10px rgba(0,0,0,.18);
+  pointer-events: none;
+  animation: sceneRing 1.4s ease-in-out infinite;
+}
+@keyframes sceneRing {
+  0%,100% { box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 2px 10px rgba(0,0,0,.18); opacity: 1; }
+  50%     { box-shadow: 0 0 0 7px rgba(245,158,11,.35), 0 2px 10px rgba(0,0,0,.18); opacity: .88; }
 }
 .mini-scene-wrap .scene-lbl { display: none; }
 
@@ -704,28 +724,28 @@ const LESSONS = [
         questionText: 'كم عدد القوارب في الحمام؟',
         answer: 3,
         choices: [1, 2, 3, 4, 5],
-        focus: [28, 52]
+        focus: [28, 49], marks: [[33,46,11],[22,50,11],[34,53,11]]
       },
       {
         itemKey: 'duck',
         questionText: 'كم عدد البطّات الصفراء؟',
         answer: 2,
         choices: [1, 2, 3, 4, 5],
-        focus: [42, 53]
+        focus: [44, 50], marks: [[43,47],[44,53]]
       },
       {
         itemKey: 'goldfish',
         questionText: 'كم عدد الأسماك البرتقاليّة؟',
         answer: 3,
         choices: [1, 2, 3, 4, 5],
-        focus: [63, 55]
+        focus: [58, 50], marks: [[60,46],[54,52],[62,54]]
       },
       {
         itemKey: 'whale',
         questionText: 'كم عدد الحيتان الزرقاء؟',
         answer: 2,
         choices: [1, 2, 3, 4, 5],
-        focus: [76, 52]
+        focus: [74, 50], marks: [[71,48],[77,54]]
       }
     ]
   },
@@ -740,18 +760,21 @@ const LESSONS = [
         questionText: 'كم عدد صناديق الفواكه؟',
         answer: 2,
         choices: [1, 2, 3, 4, 5],
+        focus: [38, 13], zoom: 1.7, marks: [[27,13,13],[50,12,13]]
       },
       {
         itemKey: 'milk',
         questionText: 'كم عدد عبوات الحليب؟',
         answer: 1,
-        choices: [1, 2, 3, 4, 5]
+        choices: [1, 2, 3, 4, 5],
+        focus: [45, 33], marks: [[45,33,15]]
       },
       {
         itemKey: 'apple',
         questionText: 'كم عدد التفاحات الحمراء؟',
         answer: 3,
-        choices: [1, 2, 3, 4, 5]
+        choices: [1, 2, 3, 4, 5],
+        focus: [38, 53], zoom: 1.7, marks: [[24,53,10],[38,53,10],[52,53,10]]
       }
     ]
   },
@@ -766,18 +789,21 @@ const LESSONS = [
         questionText: 'كم عدد القمصان المعلّقة؟',
         answer: 3,
         choices: [1, 2, 3, 4, 5],
+        focus: [50, 46], zoom: 1.15, marks: [[21,47,20],[50,47,20],[79,46,20]]
       },
       {
         itemKey: 'soccer',
         questionText: 'كم عدد كرات القدم؟',
         answer: 2,
-        choices: [1, 2, 3, 4, 5]
+        choices: [1, 2, 3, 4, 5],
+        focus: [42, 83], marks: [[33,84,12],[52,84,12]]
       },
       {
         itemKey: 'basketball',
         questionText: 'كم عدد كرات السلّة؟',
         answer: 1,
-        choices: [1, 2, 3, 4, 5]
+        choices: [1, 2, 3, 4, 5],
+        focus: [70, 84], marks: [[73,85,12]]
       }
     ]
   }
@@ -937,15 +963,40 @@ function renderQuestion(step) {
   /* Scene image — right column (visual right in RTL), fills all height */
   const miniWrap = document.createElement('div');
   miniWrap.className = 'mini-scene-wrap';
+  const inner = document.createElement('div');
+  inner.className = 'scene-inner';
   const miniImg = document.createElement('img');
   miniImg.src = IMGS[lesson.sceneKey];
   miniImg.alt = lesson.sceneLabel;
-  if (q.focus) {
-    miniImg.style.setProperty('--fx', q.focus[0] + '%');
-    miniImg.style.setProperty('--fy', q.focus[1] + '%');
-    miniImg.classList.add('scene-zoom');
+  inner.appendChild(miniImg);
+  miniWrap.appendChild(inner);
+  /* rings on the asked-about items + camera glide into them.
+     focus/marks are % of the NATURAL image; map through the object-fit:cover crop. */
+  function layoutScene() {
+    var ew = miniWrap.clientWidth, eh = miniWrap.clientHeight;
+    var iw = miniImg.naturalWidth, ih = miniImg.naturalHeight;
+    if (!ew || !eh || !iw || !ih) return;
+    var s = Math.max(ew/iw, eh/ih), dw = iw*s, dh = ih*s, ox = (ew-dw)/2;
+    (q.marks || []).forEach(function(mk) {
+      var ring = document.createElement('div');
+      ring.className = 'scene-ring';
+      var d = dw * (mk[2] || 9) / 100;
+      ring.style.width = d + 'px'; ring.style.height = d + 'px';
+      ring.style.left = (ox + dw*mk[0]/100) + 'px';
+      ring.style.top  = (dh*mk[1]/100) + 'px';
+      inner.appendChild(ring);
+    });
+    if (q.focus) {
+      var z = q.zoom || 1.85;
+      var px = ox + dw*q.focus[0]/100, py = dh*q.focus[1]/100;
+      var dx = -z*(px - ew/2), dy = -z*(py - eh/2);
+      var mx = (z-1)/2*ew, my = (z-1)/2*eh;
+      dx = Math.max(-mx, Math.min(mx, dx)); dy = Math.max(-my, Math.min(my, dy));
+      setTimeout(function() { inner.style.transform = 'translate('+dx+'px,'+dy+'px) scale('+z+')'; }, 550);
+    }
   }
-  miniWrap.appendChild(miniImg);
+  if (miniImg.complete && miniImg.naturalWidth) requestAnimationFrame(layoutScene);
+  else miniImg.onload = function() { requestAnimationFrame(layoutScene); };
   const miniLbl = document.createElement('div');
   miniLbl.className = 'scene-lbl';
   miniLbl.textContent = lesson.sceneLabel;
