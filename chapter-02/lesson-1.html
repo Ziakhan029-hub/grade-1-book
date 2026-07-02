@@ -55,6 +55,19 @@
       ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
+  /* auto-resume any suspended AudioContext on the next tap (sfx can never go half-mute) */
+  try{
+    if(!window.__mlAcResume__){ window.__mlAcResume__=1;
+      var AC0=window.AudioContext||window.webkitAudioContext;
+      if(AC0){
+        var __acs=[];
+        var AC1=function(){ var c=new AC0(); __acs.push(c); return c; };
+        AC1.prototype=AC0.prototype;
+        window.AudioContext=AC1; if(window.webkitAudioContext)window.webkitAudioContext=AC1;
+        document.addEventListener('pointerdown',function(){ for(var i=0;i<__acs.length;i++){ try{ if(__acs[i].state==='suspended')__acs[i].resume(); }catch(e){} } },{capture:true,passive:true});
+      }
+    }
+  }catch(e){}
 })();
 </script>
 <meta charset="UTF-8">
@@ -627,6 +640,7 @@ const mlAudio = (function() {
   let ctx = null;
   function getCtx() {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state==='suspended') try{ctx.resume();}catch(e){}
     return ctx;
   }
   function correct() {

@@ -55,6 +55,19 @@
       ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
+  /* auto-resume any suspended AudioContext on the next tap (sfx can never go half-mute) */
+  try{
+    if(!window.__mlAcResume__){ window.__mlAcResume__=1;
+      var AC0=window.AudioContext||window.webkitAudioContext;
+      if(AC0){
+        var __acs=[];
+        var AC1=function(){ var c=new AC0(); __acs.push(c); return c; };
+        AC1.prototype=AC0.prototype;
+        window.AudioContext=AC1; if(window.webkitAudioContext)window.webkitAudioContext=AC1;
+        document.addEventListener('pointerdown',function(){ for(var i=0;i<__acs.length;i++){ try{ if(__acs[i].state==='suspended')__acs[i].resume(); }catch(e){} } },{capture:true,passive:true});
+      }
+    }
+  }catch(e){}
 })();
 </script>
 <meta charset="UTF-8">
@@ -231,7 +244,7 @@ const PROMPT='اطرح بالعدّ التنازلي';
 
 let mlScore=0, mlStepIdx=0, mlSolved=false, mlRemoved=0, mlHandTimer=null;
 
-const mlSnd=(()=>{let ctx=null;const c=()=>ctx||(ctx=new(window.AudioContext||window.webkitAudioContext)());
+const mlSnd=(()=>{let ctx=null;const c=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();try{if(ctx.state==='suspended')ctx.resume();}catch(e){}return ctx;};
   const tone=(f,t,d,type,vol)=>{const a=c(),o=a.createOscillator(),g=a.createGain();o.type=type;
     o.frequency.setValueAtTime(f,a.currentTime+t);g.gain.setValueAtTime(vol,a.currentTime+t);
     g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g);g.connect(a.destination);
