@@ -295,8 +295,8 @@ html,body{height:100%;margin:0;padding:0;overflow:hidden;background:linear-gradi
   }
   window.mlRereadQ=function(){_lTxt='';_spk=false;readQ();};
   window.addEventListener('load',function(){
-    var btn=document.createElement('button');btn.textContent='🔊';
-    btn.style.cssText='position:absolute;bottom:20px;left:16px;z-index:9999;background:linear-gradient(135deg,#a78bfa,#7c3aed);border:none;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer;box-shadow:0 4px 0 #0A0A0A;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;';
+    var btn=document.createElement('button');btn.textContent='🔊';btn.id='mlSpeakerBtn';
+    btn.style.cssText='position:absolute;bottom:18px;right:16px;z-index:9999;background:linear-gradient(135deg,#a78bfa,#7c3aed);border:none;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer;box-shadow:0 4px 0 #0A0A0A;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;';
     btn.addEventListener('click',function(){_lTxt='';_spk=false;readQ();});
     (document.querySelector('.ml-widget')||document.body).appendChild(btn);
     setTimeout(readQ,600);

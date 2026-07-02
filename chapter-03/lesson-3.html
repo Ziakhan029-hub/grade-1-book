@@ -287,7 +287,7 @@ html,body{height:100%;margin:0;padding:0;overflow:hidden;background:linear-gradi
     for(var i=0;i<SELS.length;i++){var el=document.querySelector(SELS[i]);if(el&&el.textContent.trim().length>2){speak(el.textContent.trim());return;}}
   }
   window.addEventListener('load',function(){
-    var btn=document.createElement('button');btn.textContent='\uD83D\uDD0A';
+    var btn=document.createElement('button');btn.textContent='\uD83D\uDD0A';btn.id='mlSpeakerBtn';
     btn.setAttribute('aria-label','\u0627\u0633\u062A\u0645\u0639 \u0645\u062C\u062F\u062F\u0627\u064B');
     btn.style.cssText='position:fixed;bottom:20px;right:16px;z-index:9999;background:linear-gradient(135deg,#a78bfa,#7c3aed);border:none;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer;box-shadow:0 4px 0 #0A0A0A,0 6px 16px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;';
     btn.addEventListener('click',function(){_lTxt='';_spk=false;readQ();});
