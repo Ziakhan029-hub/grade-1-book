@@ -668,7 +668,7 @@ function onGhostTap(o,st,size){
 function armHand(delay){
   clearTimeout(mlHandTimer);
   clearTimeout(window.__mlHandT2__);
-  window.__mlHandT2__=setTimeout(()=>{ try{ if(!mlLocked){ if(window.mlCurSay)mlSpeak(window.mlCurSay); var _s=document.querySelector('.say-btn')||document.getElementById('mlSayBtn'); if(_s){ _s.classList.add('ml-hear-pulse'); setTimeout(()=>_s.classList.remove('ml-hear-pulse'),2600); } } }catch(e){} }, delay);
+  window.__mlHandT2__=setTimeout(()=>{ try{ if(!mlLocked){ var _t=window.mlCurSay||((typeof ML_STEPS!=='undefined'&&ML_STEPS[mlStepIdx])||{}).say;if(_t&&typeof mlSpeak==='function')mlSpeak(_t); var _s=document.querySelector('.say-btn')||document.getElementById('mlSayBtn'); if(_s){ _s.classList.add('ml-hear-pulse'); setTimeout(()=>_s.classList.remove('ml-hear-pulse'),2600); } } }catch(e){} }, delay);
   mlHandTimer=setTimeout(()=>{
     if(mlLocked) return;
     const st=ML_STEPS[mlStepIdx];
@@ -694,7 +694,7 @@ function armHand(delay){
     h.style.left=(r.left-s.left+r.width*0.5-8)+'px';
     h.style.top=(r.top-s.top+r.height*0.55)+'px';
     screen.appendChild(h);
-  },delay+6000);
+  },delay+3000);
 }
 function dismissHand(){
   clearTimeout(mlHandTimer);
