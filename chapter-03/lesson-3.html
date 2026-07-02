@@ -202,7 +202,7 @@ html,body{height:100%;margin:0;padding:0;overflow:hidden;background:linear-gradi
 /* COUNTDOWN */
 .next-countdown{padding:0 14px 10px;flex-shrink:0;display:none;}
 .countdown-bar{position:relative;display:flex;align-items:center;justify-content:center;height:44px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.06);}
-.countdown-fill{position:absolute;inset:0;background:linear-gradient(135deg,#a78bfa,#7c3aed);border-radius:14px;transform-origin:left center;}
+.countdown-fill{position:absolute;inset:0;background:linear-gradient(135deg,#a78bfa,#7c3aed);border-radius:14px;transform-origin:right center;}
 @keyframes mlCountdownShrink{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .countdown-txt{position:relative;z-index:1;font-family:var(--font-d);font-size:22px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3);}
 
@@ -719,46 +719,7 @@ mlRenderStep();
   setInterval(render,500);render();
 })();
 </script>
-<style>
-/* -- question progress dots -- */
-.ml-widget .progress-dots,#ml-dots,#mlDots,.round-row{display:flex!important;flex-shrink:0;justify-content:center;align-items:center;gap:7px;padding:6px 0 2px;}
-.ml-widget .qdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(61,38,16,.18);transition:all .3s;pointer-events:none;flex-shrink:0;}
-.ml-widget .qdot.active{background:var(--amber,#1F1F1F);transform:scale(1.4);}
-.ml-widget .qdot.done{background:var(--green,#22C55E);}
-</style>
-<script>
-(function(){
-  var c=document.getElementById('ml-dots')||document.getElementById('mlDots')||document.getElementById('roundRow');
-  if(!c){
-    var tb=document.querySelector('.ml-widget .top-bar');
-    if(!tb)return;
-    c=document.createElement('div');c.className='progress-dots';c.id='mlDots';
-    tb.insertAdjacentElement('afterend',c);
-  }
-  function getIdx(){var ns=['qIndex','stepIndex','stepIdx','mlStepIdx'];for(var i=0;i<ns.length;i++){try{var v=window[ns[i]];if(typeof v==='number')return v;}catch(e){}}return 0;}
-  function getTotal(){var ns=['QUESTIONS','STEPS','ML_STEPS'];for(var i=0;i<ns.length;i++){try{var v=window[ns[i]];if(v&&v.length)return v.length;}catch(e){}}try{if(typeof ML_TOTAL==='number')return ML_TOTAL;}catch(e){}return 0;}
-  var _busy=false;
-  var obs=new MutationObserver(function(){if(!_busy)render();});
-  function render(){
-    if(_busy)return;
-    var total=getTotal();if(!total)return;
-    var idx=getIdx(),key=idx+'/'+total;
-    if(c._qk===key)return;
-    c._qk=key;_busy=true;obs.disconnect();
-    c.innerHTML='';if(total>8){var w=document.createElement('span');w.className='qbar';var fl=document.createElement('i');fl.className='qbar-fill';fl.style.width=Math.max(8,Math.round(idx/(total-1)*100))+'%';w.appendChild(fl);c.appendChild(w);}else{for(var i=0;i<total;i++){var d=document.createElement('span');d.className='qdot'+(i===idx?' active':i<idx?' done':'');c.appendChild(d);}}
-    _busy=false;obs.observe(c,{childList:true});
-  }
-  if(typeof renderDots!=='undefined'){
-    window.renderDots=function(){
-      var sv=document.getElementById('ml-scoreVal')||document.getElementById('mlScoreVal');
-      if(sv){try{var sc=typeof score!=='undefined'?score:typeof mlScore!=='undefined'?mlScore:null;if(sc!==null)sv.textContent=String(sc).replace(/[0-9]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[+d];});}catch(e){}}
-      render();
-    };
-  }
-  obs.observe(c,{childList:true});
-  setInterval(render,500);render();
-})();
-</script>
+
 <style>
 /* == canonical win screen == */
 .win-overlay{position:absolute;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(15,8,0,.82)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;}
