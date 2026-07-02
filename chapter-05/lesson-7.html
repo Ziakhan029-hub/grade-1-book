@@ -14,7 +14,7 @@
     if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
     cur=a;
     try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
-    try{ var r=op.apply(a,[]); if(r&&r.then)r.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.then)r.then(function(){window.__mlNarrated__=1;window.__mlLastNarr=Date.now();}).catch(function(){}); }catch(e){}
   }
   function firePending(c){
     if(!pending||cur!==c)return;
@@ -43,7 +43,7 @@
         cur=a;
         try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
         var rr=op.apply(this,arguments);
-        try{ if(rr&&rr.then)rr.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
+        try{ if(rr&&rr.then)rr.then(function(){window.__mlNarrated__=1;window.__mlLastNarr=Date.now();}).catch(function(){}); }catch(e){}
         return rr;
       };
     }
@@ -52,7 +52,7 @@
     var ss=window.speechSynthesis;
     if(ss&&ss.speak){
       var osp=ss.speak;
-      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; try{return osp.call(ss,u);}catch(e){} };
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; window.__mlLastNarr=Date.now(); try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
   /* auto-resume any suspended AudioContext on the next tap (sfx can never go half-mute) */
@@ -1221,7 +1221,7 @@ function mlTtoggleHint(){ mlThint=!mlThint; const b=mlEl('mlHintBtn'); if(b)b.cl
 function armHand(delay){
   clearTimeout(mlHandTimer);
   clearTimeout(window.__mlHandT2__);
-  window.__mlHandT2__=setTimeout(()=>{ try{ if(!mlLocked){ var _t=window.mlCurSay||((typeof ML_STEPS!=='undefined'&&ML_STEPS[mlStepIdx])||{}).say;if(_t&&typeof mlSpeak==='function')mlSpeak(_t); var _s=document.querySelector('.say-btn')||document.getElementById('mlSayBtn'); if(_s){ _s.classList.add('ml-hear-pulse'); setTimeout(()=>_s.classList.remove('ml-hear-pulse'),2600); } } }catch(e){} }, delay);
+  window.__mlHandT2__=setTimeout(()=>{ try{ if(!mlLocked&&(!window.__mlLastNarr||Date.now()-window.__mlLastNarr>5000)){ var _t=window.mlCurSay||((typeof ML_STEPS!=='undefined'&&ML_STEPS[mlStepIdx])||{}).say;if(_t&&typeof mlSpeak==='function')mlSpeak(_t); var _s=document.querySelector('.say-btn')||document.getElementById('mlSayBtn'); if(_s){ _s.classList.add('ml-hear-pulse'); setTimeout(()=>_s.classList.remove('ml-hear-pulse'),2600); } } }catch(e){} }, delay);
   mlHandTimer=setTimeout(()=>{
     if(mlLocked)return;
     const st=ML_STEPS[mlStepIdx];
