@@ -14,7 +14,7 @@
     if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
     cur=a;
     try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
-    try{ var r=op.apply(a,[]); if(r&&r.catch)r.catch(function(){}); }catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.then)r.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
   }
   function firePending(c){
     if(!pending||cur!==c)return;
@@ -42,7 +42,9 @@
         if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
         cur=a;
         try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
-        return op.apply(this,arguments);
+        var rr=op.apply(this,arguments);
+        try{ if(rr&&rr.then)rr.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
+        return rr;
       };
     }
   }catch(e){}
@@ -50,7 +52,7 @@
     var ss=window.speechSynthesis;
     if(ss&&ss.speak){
       var osp=ss.speak;
-      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} try{return osp.call(ss,u);}catch(e){} };
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
 })();
@@ -325,8 +327,8 @@ function mlHandleWinNext(){if(window.parent&&window.parent!==window){window.pare
 window.addEventListener('load',function(){var heard=false,hint=null;
   function rm(){if(hint){try{hint.classList.remove('ml-hear-pulse');}catch(e){}hint=null;}}
   document.addEventListener('play',function(){heard=true;rm();},true);
-  document.addEventListener('pointerdown',function(){if(!heard){heard=true;mlSpeak(PROMPT);}rm();},{once:true,passive:true});
-  setTimeout(function(){if(heard||hint)return;hint=document.getElementById('mlSpeakerBtn')||document.querySelector('.say-btn');if(hint)hint.classList.add('ml-hear-pulse');},2200);
+  document.addEventListener('pointerdown',function(){if(!heard&&!window.__mlNarrated__){heard=true;mlSpeak(PROMPT);}rm();},{once:true,passive:true});
+  setTimeout(function(){if(heard||window.__mlNarrated__||hint)return;hint=document.getElementById('mlSpeakerBtn')||document.querySelector('.say-btn');if(hint)hint.classList.add('ml-hear-pulse');},2200);
   setTimeout(rm,9000);});
 
 /* ── resume: keep the current question + score across a page refresh ── */

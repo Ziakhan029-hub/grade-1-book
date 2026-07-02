@@ -14,7 +14,7 @@
     if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
     cur=a;
     try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
-    try{ var r=op.apply(a,[]); if(r&&r.catch)r.catch(function(){}); }catch(e){}
+    try{ var r=op.apply(a,[]); if(r&&r.then)r.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
   }
   function firePending(c){
     if(!pending||cur!==c)return;
@@ -42,7 +42,9 @@
         if(cur&&cur!==a){try{cur.pause();}catch(e){}try{cur.currentTime=0;}catch(e){}}
         cur=a;
         try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
-        return op.apply(this,arguments);
+        var rr=op.apply(this,arguments);
+        try{ if(rr&&rr.then)rr.then(function(){window.__mlNarrated__=1;}).catch(function(){}); }catch(e){}
+        return rr;
       };
     }
   }catch(e){}
@@ -50,7 +52,7 @@
     var ss=window.speechSynthesis;
     if(ss&&ss.speak){
       var osp=ss.speak;
-      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} try{return osp.call(ss,u);}catch(e){} };
+      ss.speak=function(u){ clearPend(); if(cur){try{cur.pause();}catch(e){}} window.__mlNarrated__=1; try{return osp.call(ss,u);}catch(e){} };
     }
   }catch(e){}
 })();
@@ -1126,7 +1128,7 @@ renderQuestion();
     document.addEventListener('play', function(){ heard=true; rm(); }, true);
     document.addEventListener('pointerdown', function(){ heard=true; rm(); }, {once:true,passive:true});
     setTimeout(function(){
-      if(heard||hint) return;
+      if(heard||window.__mlNarrated__||hint) return;
       hint=document.getElementById('mlSpeakerBtn')||document.querySelector('.say-btn');if(hint)hint.classList.add('ml-hear-pulse');
     }, 2200);
     setTimeout(rm, 9000);
@@ -1216,7 +1218,7 @@ renderQuestion();
   var heard=false;
   document.addEventListener('play',function(){heard=true;},true);
   document.addEventListener('pointerdown',function(){
-    if(heard)return; heard=true;
+    if(heard||window.__mlNarrated__)return; heard=true;
     try{
       var t=window.mlCurSay||((typeof ML_STEPS!=='undefined'&&ML_STEPS[(typeof mlStepIdx!=='undefined'?mlStepIdx:0)])||{}).say;
       if(t&&typeof mlSpeak==='function'){ mlSpeak(t); return; }
